@@ -1,54 +1,65 @@
+import { LAND_TYPES } from "./constants";
+
 export type PropertyStatus = "available" | "coming-soon" | "sold";
 
 export type PropertyType =
   | "Residential Plot"
   | "Villa Plot"
   | "Farm Land"
+  | "Open Land"
+  | "Agricultural Land"
+  | "Commercial Land"
+  | "Commercial"
   | "Apartment"
   | "Villa"
-  | "Commercial"
-  | "Other";
+  | "Other"
+  | (string & {});
 
 export interface Property {
+  id?: string;
   slug: string;
   title: string;
   location: string;
+  address?: string;
   type: PropertyType;
-  /**
-   * Display price. Only set when a genuine, verified price is available.
-   * Do not invent or estimate prices.
-   */
+  landType?: string;
+  /** Display price — only present when verified numeric price is stored. */
   price?: string;
-  /**
-   * Plot/area details. Only set when verified information is available.
-   */
+  /** Numeric INR price used for budget filtering and sorting. */
+  priceValue?: number | null;
+  /** Land size display text (e.g. "200 Sq. Yards"). */
   area?: string;
+  landSize?: string;
   description: string;
   highlights: string[];
-  /** Local image paths under /public (e.g. /images/properties/...). */
   images: string[];
   status: PropertyStatus;
   featured?: boolean;
+  publicationStatus?: "draft" | "published";
+  createdAt?: string;
+  updatedAt?: string;
 }
 
-/**
- * Property listings.
- *
- * IMPORTANT:
- * - Do not add fake listings, fake prices, or unverified details.
- * - Add only genuine properties with confirmed information.
- * - This structure is ready for future CMS/database integration.
- */
-export const properties: Property[] = [];
-
-export function getPropertyBySlug(slug: string): Property | undefined {
-  return properties.find((p) => p.slug === slug);
+export interface PropertyImageRow {
+  id?: string;
+  property_id?: string;
+  image_url: string;
+  storage_path?: string | null;
+  alt_text?: string | null;
+  sort_order?: number | null;
+  created_at?: string | null;
 }
 
-export function getFeaturedProperties(): Property[] {
-  return properties.filter((p) => p.featured);
-}
+export const LAND_TYPE_OPTIONS: string[] = [...LAND_TYPES];
 
-export function getAvailableProperties(): Property[] {
-  return properties.filter((p) => p.status !== "sold");
-}
+export const AVAILABILITY_LABELS: Record<PropertyStatus, string> = {
+  available: "Available",
+  "coming-soon": "Coming Soon",
+  sold: "Sold",
+};
+
+export const AVAILABILITY_OPTIONS: Array<{ value: PropertyStatus; label: string }> = [
+  { value: "available", label: "Available" },
+  { value: "coming-soon", label: "Coming Soon" },
+  { value: "sold", label: "Sold" },
+];

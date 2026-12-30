@@ -8,6 +8,7 @@ interface SectionHeadingProps {
   light?: boolean;
   className?: string;
   headingClassName?: string;
+  headingId?: string;
 }
 
 export function SectionHeading({
@@ -18,26 +19,32 @@ export function SectionHeading({
   light = false,
   className,
   headingClassName,
+  headingId,
 }: SectionHeadingProps) {
   return (
-    <div
-      className={cn(
-        align === "center" && "text-center mx-auto",
-        className
-      )}
-    >
+    <div className={cn(align === "center" && "text-center mx-auto", className)}>
       {eyebrow && (
-        <p className={cn("mb-5 flex items-center gap-3", align === "center" && "justify-center", light ? "eyebrow-purple" : "eyebrow")}>
-          <span className={cn("inline-block h-px w-8", light ? "bg-purple/70" : "bg-purple")} aria-hidden="true" />
-          {eyebrow}
-          {align === "center" && (
-            <span className={cn("inline-block h-px w-8", light ? "bg-purple/70" : "bg-purple")} aria-hidden="true" />
+        <p
+          className={cn(
+            "mb-5 flex items-center gap-3",
+            align === "center" && "justify-center",
+            light ? "eyebrow-gold" : "eyebrow"
           )}
+        >
+          <span
+            className={cn(
+              "inline-block h-px w-8",
+              light ? "bg-gold" : "bg-gold-text"
+            )}
+            aria-hidden="true"
+          />
+          {eyebrow}
         </p>
       )}
       <h2
+        id={headingId}
         className={cn(
-          "font-serif-display text-4xl sm:text-5xl md:text-[3.5rem] lg:text-6xl leading-[1.06] tracking-[-0.02em] text-balance",
+          "font-serif-display text-4xl sm:text-5xl md:text-[3.4rem] leading-[1.06] tracking-[-0.015em] text-balance",
           light ? "text-white" : "text-charcoal",
           headingClassName
         )}
@@ -47,8 +54,8 @@ export function SectionHeading({
       {description && (
         <p
           className={cn(
-            "mt-6 text-base sm:text-[1.05rem] leading-[1.9] max-w-2xl",
-            light ? "text-white/72" : "text-charcoal/65",
+            "mt-5 text-[0.98rem] sm:text-[1.05rem] leading-[1.9] max-w-2xl",
+            light ? "text-white/75" : "text-muted",
             align === "center" && "mx-auto"
           )}
         >
@@ -58,4 +65,3 @@ export function SectionHeading({
     </div>
   );
 }
-

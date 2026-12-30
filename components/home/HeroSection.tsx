@@ -1,133 +1,138 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { SafeImage } from "@/components/ui/SafeImage";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function HeroSection() {
   const reduce = useReducedMotion();
-
   const fadeUp = (delay: number) =>
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 30 },
+          initial: { opacity: 0, y: 26 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.9, ease: EASE, delay },
+          transition: { duration: 0.75, ease: EASE, delay },
         };
 
   return (
     <section
-      className="relative min-h-[100svh] flex items-end overflow-hidden bg-[#2C2830]"
+      className="relative min-h-[86svh] sm:min-h-[90svh] flex items-end overflow-hidden bg-navy on-dark"
       aria-label="Introduction"
     >
-      {/* Background media */}
-      <div className="absolute inset-0" aria-hidden="true">
-        {/* Cinematic fallback base (visible when no image/video is available) */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_35%,_#7A6A8A_0%,_#4A3F55_28%,_#332D38_60%,_#2C2830_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(107,88,124,0.22)_0%,transparent_45%,rgba(44,40,48,0.25)_100%)]" />
-        {/* Subtle texture lines for a premium fallback feel */}
-        <div
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(90deg, #fff 0, #fff 1px, transparent 1px, transparent 120px), repeating-linear-gradient(0deg, #fff 0, #fff 1px, transparent 1px, transparent 120px)",
-          }}
-        />
-
-        {/* Poster image (shows when video missing/unloaded) */}
+      <div className="absolute inset-0 z-0" aria-hidden="true">
         <SafeImage
           src="/images/hyderabad-open-plots.jpg"
-          alt="Aerial view of open agricultural plots and an approach road on the outskirts of Hyderabad — illustrative regional landscape"
+          alt="Aerial view of rural farmlands and a roadway on the outskirts of Hyderabad Ã¢â‚¬â€ illustrative regional landscape"
           fill
           priority
           className="object-cover"
           sizes="100vw"
-          fallbackClassName="bg-transparent"
-          missingHint="Add hyderabad-open-plots.jpg to public/images"
+          fallbackClassName="bg-navy"
         />
+</div>
 
-        {/* Overlays for readability */}
-        <div className="absolute inset-0 bg-charcoal/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-charcoal/15" />
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/50 via-charcoal/10 to-transparent" />
-      </div>
+      {/* Premium cinematic navy overlay for readable text */}
+      <div
+        className="absolute inset-0 z-[5] pointer-events-none"
+        style={{
+          background: "linear-gradient(90deg, rgba(10,25,43,0.62) 0%, rgba(10,25,43,0.38) 55%, rgba(10,25,43,0.12) 100%), linear-gradient(180deg, rgba(10,25,43,0.18) 0%, rgba(10,25,43,0.12) 45%, rgba(10,25,43,0.42) 100%)"
+        }}
+        aria-hidden="true"
+      />
 
-      {/* Content */}
-      <div className="relative z-10 w-full mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 pb-16 sm:pb-20 lg:pb-24 pt-32">
-        <div className="max-w-4xl">
+      <div className="relative z-10 w-full mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12 pt-24 pb-14 sm:pb-16 lg:pb-20">
+        <div className="max-w-3xl">
           <motion.p
-            className="flex items-center gap-4 text-[0.72rem] sm:text-[0.75rem] font-medium tracking-[0.32em] uppercase text-white/75 mb-7"
-            {...fadeUp(0.15)}
+            className="eyebrow-gold mb-6 flex items-center gap-3 [text-shadow:0_2px_10px_rgba(0,0,0,0.85)]"
+            {...fadeUp(0.1)}
           >
-            <span className="inline-block h-px w-10 bg-purple" />
-            ISHA REALESTATE <span className="text-purple/70" aria-hidden="true">·</span> Hyderabad
+            <span className="inline-block h-px w-8 bg-gold" aria-hidden="true" />
+            ISHA REALESTATE <span aria-hidden="true">&middot;</span> Hyderabad, Telangana
           </motion.p>
 
           <motion.h1
-            className="font-serif-display text-[2.75rem] leading-[0.95] sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] tracking-[-0.02em] text-white"
-            {...fadeUp(0.3)}
+            className="font-serif-display text-[2.75rem] leading-[0.98] sm:text-6xl md:text-7xl lg:text-[5.25rem] tracking-[-0.015em] text-white [text-shadow:0_3px_14px_rgba(0,0,0,0.85)]"
+            {...fadeUp(0.2)}
           >
-            <span className="block">Explore Properties.</span>
-            <span className="block text-white/85 italic mt-1 sm:mt-2">
-              Find Your Place.
+            Your Land.
+            <span className="block text-gold italic mt-1 sm:mt-2">
+              Your Legacy.
             </span>
           </motion.h1>
 
           <motion.p
-            className="mt-8 max-w-xl text-[0.98rem] sm:text-[1.08rem] leading-[1.9] text-white/78"
-            {...fadeUp(0.5)}
+            className="mt-7 max-w-xl text-[1rem] sm:text-[1.1rem] leading-[1.9] text-white [text-shadow:0_2px_9px_rgba(0,0,0,0.85)]"
+            {...fadeUp(0.35)}
           >
-            Discover property opportunities with guidance and a personal
-            approach from ISHA REALESTATE.
+            ISHA REALESTATE assists you with land buying and selling enquiries,
+            site visits, location information, and document guidance across
+            Hyderabad and surrounding regions of Telangana.
           </motion.p>
 
           <motion.div
-            className="mt-10 flex flex-col sm:flex-row gap-4"
-            {...fadeUp(0.65)}
+            className="mt-9 flex flex-col sm:flex-row gap-4"
+            {...fadeUp(0.48)}
           >
-            <Link href="/properties" className="btn-purple">
+            <Link href="/properties" className="btn-primary">
               Explore Properties
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </Link>
-            <Link href="/site-visit" className="btn-outline-light">
+            <Link href="/#site-visit" className="btn-outline-light">
               Book a Site Visit
             </Link>
           </motion.div>
         </div>
 
-        {/* Bottom bar */}
         <motion.div
-          className="mt-16 sm:mt-20 flex items-end justify-between gap-8 border-t border-white/15 pt-6"
+          className="mt-14 sm:mt-20 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
           {...(reduce
             ? {}
             : {
                 initial: { opacity: 0 },
                 animate: { opacity: 1 },
-                transition: { duration: 1, delay: 1 },
+                transition: { duration: 0.8, delay: 0.65 },
               })}
         >
-          <div className="hidden sm:flex items-center gap-8 text-[0.65rem] tracking-[0.2em] uppercase text-white/50">
-            <span>Property Guidance</span>
-            <span className="w-1 h-1 rounded-full bg-purple/70" aria-hidden="true" />
-            <span>Site Visits</span>
-            <span className="w-1 h-1 rounded-full bg-purple/70" aria-hidden="true" />
-            <span>Hyderabad, Telangana</span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.68rem] tracking-[0.14em] uppercase text-white/60">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+              Hyderabad, Telangana
+            </span>
+            <span className="hidden sm:inline text-white/25" aria-hidden="true">|</span>
+            <span>Buy &amp; Sell Land</span>
+            <span className="hidden sm:inline text-white/25" aria-hidden="true">|</span>
+            <span>Site Visit Assistance</span>
           </div>
           <a
-            href="#mist-reveal"
-            className="inline-flex items-center gap-3 text-[0.68rem] tracking-[0.22em] uppercase text-white/65 hover:text-white transition-colors group ml-auto sm:ml-0"
+            href="#featured"
+            className="inline-flex items-center gap-2.5 text-[0.68rem] tracking-[0.18em] uppercase text-white/70 hover:text-gold transition-colors self-start sm:self-auto"
           >
-            <span>Scroll</span>
-            <span className="flex items-center justify-center w-10 h-10 border border-white/25 rounded-full group-hover:border-white/60 transition-colors">
-              <ArrowDown className="w-4 h-4 animate-bounce" aria-hidden="true" />
+            Scroll
+            <span className="flex items-center justify-center w-9 h-9 border border-white/30 rounded-full">
+              <ArrowDown className="w-4 h-4" aria-hidden="true" />
             </span>
           </a>
         </motion.div>
+        <p className="mt-4 text-[0.66rem] text-white/45">
+          
+        </p>
       </div>
     </section>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
 

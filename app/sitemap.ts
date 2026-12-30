@@ -1,29 +1,38 @@
 import type { MetadataRoute } from "next";
 import { BRAND } from "@/lib/constants";
-import { properties } from "@/lib/properties";
+import { getPublishedProperties } from "@/lib/data/properties";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = BRAND.siteUrl;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
-    "/about",
+    "/buy-land",
+    "/sell-land",
+    "/lands",
     "/properties",
-    "/locations",
-    "/clear-title-guidance",
-    "/site-visit",
+    "/services",
+    "/about",
     "/contact",
     "/privacy-policy",
   ].map((route) => ({
     url: `${base}${route}`,
     lastModified: new Date(),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "/properties" ? 0.9 : 0.7,
+    changeFrequency: route === "" || route === "/lands" ? "weekly" : "monthly",
+    priority:
+      route === ""
+        ? 1
+        : route === "/lands" || route === "/properties"
+          ? 0.9
+          : 0.7,
   }));
 
+  const { properties } = await getPublishedProperties();
   const propertyRoutes: MetadataRoute.Sitemap = properties.map((p) => ({
     url: `${base}/properties/${p.slug}`,
-    lastModified: new Date(),
+    lastModified: p.updatedAt ? new Date(p.updatedAt) : new Date(),
     changeFrequency: "weekly",
     priority: 0.8,
   }));
