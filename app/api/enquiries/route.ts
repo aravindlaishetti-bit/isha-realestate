@@ -1,11 +1,19 @@
-import { NextResponse } from "next/server";
-import { getSafeServerClient } from "@/lib/supabase/server";
+﻿import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { getCustomerAdminClient } from "@/lib/customer/supabase";
+import {
+  CUSTOMER_COOKIE_NAME,
+  verifyCustomerSessionToken,
+} from "@/lib/customer/session";
 import { insertPublicEnquiry } from "@/lib/data/enquiries";
 import { guardPublicSubmission } from "@/lib/security/rate-limit";
 import { cleanText, isValidEmail, isValidPhone, normalizeEmail } from "@/lib/utils";
 
+export const runtime = "nodejs";
+
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
+
   try {
     body = await request.json();
   } catch {
@@ -44,6 +52,7 @@ export async function POST(request: Request) {
 
   const rawAttachments = Array.isArray(body.attachments) ? body.attachments : [];
   const attachments: string[] = [];
+
   for (const item of rawAttachments.slice(0, 5)) {
     if (
       typeof item === "string" &&
@@ -57,48 +66,49 @@ export async function POST(request: Request) {
     }
   }
 
-  const supabase = await getSafeServerClient();
-  if (!supabase) {
+  try {
+    const cookieStore = await cookies();
+    const customer = verifyCustomerSessionToken(
+      cookieStore.get(CUSTOMER_COOKIE_NAME)?.value
+    );
+
+    const supabase = getCustomerAdminClient();
+
+    const result = await insertPublicEnquiry(supabase, {
+      intent: intent!,
+      name,
+      phone,
+      location,
+      landType,
+      size,
+      budget,
+      email,
+      message,
+      attachments: attachments.filter((p) => p.startsWith("sellers/")),
+      customerId: customer?.id ?? null,
+    });
+
+    if (!result.ok) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "We could not save your enquiry to the database right now. Please try again or send it directly on WhatsApp below.",
+        },
+        { status: 503 }
+      );
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("Enquiry API failed:", error);
     return NextResponse.json(
       {
         ok: false,
         error:
-          "Online enquiry saving is temporarily unavailable. You can still send your details instantly via WhatsApp.",
+          "Online enquiry saving is temporarily unavailable. You can still send your details via WhatsApp.",
       },
       { status: 503 }
     );
   }
-
-  if (!intent) {
-    return NextResponse.json(
-      { ok: false, error: "Please select an enquiry type.", fieldErrors: { intent: "Please select an enquiry type." } },
-      { status: 400 }
-    );
-  }
-
-  const result = await insertPublicEnquiry(supabase, {
-    intent,
-    name,
-    phone,
-    location,
-    landType,
-    size,
-    budget,
-    email,
-    message,
-    attachments: attachments.filter((p) => p.startsWith("sellers/")),
-  });
-
-  if (!result.ok) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error:
-          "We could not save your enquiry to the database right now. Please try again or send it directly on WhatsApp below.",
-      },
-      { status: 503 }
-    );
-  }
-
-  return NextResponse.json({ ok: true });
 }

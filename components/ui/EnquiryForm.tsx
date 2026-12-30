@@ -191,12 +191,13 @@ export function EnquiryForm({
         expectedPrice: data.expectedPrice.trim(),
         message: messageBody,
         imagesCount: files.length,
-      })
+      }),
+      "919991117748"
     );
 
     setWaHref(waUrl);
-    // Open WhatsApp synchronously inside the click gesture so popup blockers allow it.
-    window.open(waUrl, "_blank", "noopener,noreferrer");
+    // Reserve a tab now; navigate to WhatsApp only after the database save succeeds.
+    const waWindow = window.open("about:blank", "_blank");
 
     setSubmitting(true);
     setStatus("idle");
@@ -247,17 +248,22 @@ export function EnquiryForm({
 
       const json = await res.json();
       if (res.ok && json.ok) {
+        if (waWindow) {
+          waWindow.location.href = waUrl;
+        }
         setStatus("saved");
         setStatusMessage(
           `Your enquiry has been saved for our team and opened in WhatsApp.${imageWarning} Please press Send in WhatsApp to deliver your message immediately.`
         );
       } else {
+        waWindow?.close();
         setStatus("wa-only");
         setStatusMessage(
           `${json.error || "We couldn't save an online copy right now."} Your details are ready in the WhatsApp window that opened — please send them there.${imageWarning}`
         );
       }
     } catch {
+      waWindow?.close();
       setStatus("wa-only");
       setStatusMessage(
         `Network issue while saving online — your enquiry is ready in WhatsApp. Please press Send in the WhatsApp window that opened.${imageWarning}`

@@ -12,6 +12,7 @@ export interface PublicEnquiryInput {
   email: string;
   message: string;
   attachments: string[];
+  customerId?: string | null;
 }
 
 interface DbErrorLike {
@@ -103,6 +104,7 @@ export async function insertPublicEnquiry(
     status: "new",
   };
 
+  if (input.customerId) payload.customer_id = input.customerId;
   if (input.email) payload.email = input.email;
   if (input.attachments.length > 0) payload.attachments = input.attachments;
 
@@ -134,7 +136,7 @@ export async function insertPublicEnquiry(
         continue;
       }
       let dropped = false;
-      for (const optionalKey of ["attachments", "email", "updated_at"]) {
+      for (const optionalKey of ["attachments", "email", "updated_at", "customer_id"]) {
         if (optionalKey in payload && !droppedOptional.has(optionalKey)) {
           droppedOptional.add(optionalKey);
           delete payload[optionalKey];

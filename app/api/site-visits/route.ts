@@ -1,10 +1,18 @@
-import { NextResponse } from "next/server";
-import { getSafeServerClient } from "@/lib/supabase/server";
+﻿import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { getCustomerAdminClient } from "@/lib/customer/supabase";
+import {
+  CUSTOMER_COOKIE_NAME,
+  verifyCustomerSessionToken,
+} from "@/lib/customer/session";
 import { guardPublicSubmission } from "@/lib/security/rate-limit";
 import { cleanText, isValidEmail, isValidPhone, normalizeEmail } from "@/lib/utils";
 
+export const runtime = "nodejs";
+
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
+
   try {
     body = await request.json();
   } catch {
@@ -37,8 +45,41 @@ export async function POST(request: Request) {
     );
   }
 
-  const supabase = await getSafeServerClient();
-  if (!supabase) {
+  try {
+    const cookieStore = await cookies();
+    const customer = verifyCustomerSessionToken(
+      cookieStore.get(CUSTOMER_COOKIE_NAME)?.value
+    );
+
+    const supabase = getCustomerAdminClient();
+
+    const { error } = await supabase.from("site_visit_requests").insert({
+      customer_id: customer?.id ?? null,
+      customer_name: name,
+      phone,
+      email: email || null,
+      property: property || null,
+      preferred_date: preferredDate || null,
+      preferred_time: preferredTime || null,
+      message: message || null,
+      status: "new",
+    });
+
+    if (error) {
+      console.error("Site visit insert failed:", error.code, error.message);
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "We could not save your site visit request online right now. Please confirm your visit via WhatsApp below.",
+        },
+        { status: 503 }
+      );
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("Site visit API failed:", error);
     return NextResponse.json(
       {
         ok: false,
@@ -48,29 +89,4 @@ export async function POST(request: Request) {
       { status: 503 }
     );
   }
-
-  const { error } = await supabase.from("site_visit_requests").insert({
-    customer_name: name,
-    phone,
-    email: email || null,
-    property: property || null,
-    preferred_date: preferredDate || null,
-    preferred_time: preferredTime || null,
-    message: message || null,
-    status: "new",
-  });
-
-  if (error) {
-    console.error("Site visit insert failed:", error.code, error.message);
-    return NextResponse.json(
-      {
-        ok: false,
-        error:
-          "We could not save your site visit request online right now. Please confirm your visit via WhatsApp below.",
-      },
-      { status: 503 }
-    );
-  }
-
-  return NextResponse.json({ ok: true });
 }

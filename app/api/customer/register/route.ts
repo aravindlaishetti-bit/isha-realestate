@@ -1,6 +1,5 @@
 ﻿import { NextResponse } from "next/server";
 import { getCustomerAdminClient } from "@/lib/customer/supabase";
-import { createCustomerSessionToken, CUSTOMER_COOKIE_NAME, CUSTOMER_SESSION_MAX_AGE } from "@/lib/customer/session";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 import { cleanText } from "@/lib/utils";
 
@@ -33,6 +32,7 @@ export async function POST(request: Request) {
     }
 
     const supabase = getCustomerAdminClient();
+
     const { data, error } = await supabase.rpc("register_customer", {
       p_full_name: fullName,
       p_phone: phone,
@@ -40,7 +40,10 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("Customer registration database error:", error.message);
-      return NextResponse.json({ error: "Unable to create your account right now." }, { status: 500 });
+      return NextResponse.json(
+        { error: "Unable to create your account right now." },
+        { status: 500 }
+      );
     }
 
     if (data !== true) {
@@ -50,30 +53,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const { data: customer, error: lookupError } = await supabase.rpc("lookup_customer", {
-      p_full_name: fullName,
-      p_phone: phone,
-    });
-
-    if (lookupError || !customer) {
-      console.error("Customer registration lookup failed.");
-      return NextResponse.json({ error: "Account created. Please sign in." }, { status: 201 });
-    }
-
-    const token = createCustomerSessionToken(customer);
-    const response = NextResponse.json({ success: true });
-
-    response.cookies.set(CUSTOMER_COOKIE_NAME, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      maxAge: CUSTOMER_SESSION_MAX_AGE,
-    });
-
-    return response;
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Customer registration failed:", error);
-    return NextResponse.json({ error: "Unable to process registration right now." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Unable to process registration right now." },
+      { status: 500 }
+    );
   }
 }
