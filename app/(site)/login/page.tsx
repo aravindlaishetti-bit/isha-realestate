@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
 import { LoginForm } from "@/components/auth/LoginForm";
@@ -16,6 +17,9 @@ export default function LoginPage() {
       <Container>
         <div className="w-full max-w-[460px] mx-auto">
           <div className="text-center mb-7 sm:mb-9">
+            <div className="mb-5 flex justify-center">
+              <Image src="/images/isha-logo.png" alt="ISHA REALESTATE" width={1089} height={1089} className="h-20 w-20 object-contain" priority />
+            </div>
             <p className="eyebrow mb-3 sm:mb-4 flex items-center justify-center gap-3">
               <span className="inline-block h-px w-7 sm:w-8 bg-gold-text" aria-hidden="true" />
               Customer Account
@@ -41,3 +45,6 @@ export default function LoginPage() {
     </main>
   );
 }
+
+
+

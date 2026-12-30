@@ -81,18 +81,7 @@ export function Footer({
           {/* Brand & contact */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3">
-              <span className="font-serif-display text-3xl tracking-[0.04em] text-white">
-                <span className="text-gold">I</span>SHA
-              </span>
-              <span className="h-6 w-px bg-white/25" aria-hidden="true" />
-              <span className="flex flex-col leading-none">
-                <span className="text-[0.62rem] font-semibold tracking-[0.26em] uppercase text-white">
-                  Realestate
-                </span>
-                <span className="mt-1 text-[0.54rem] tracking-[0.18em] uppercase text-white/55">
-                  Hyderabad
-                </span>
-              </span>
+              
             </Link>
             <p className="mt-6 text-[0.92rem] leading-[1.85] text-white/70 max-w-sm">
               Property buying and selling assistance, site visit coordination,
@@ -251,4 +240,10 @@ export function Footer({
     </footer>
   );
 }
+
+
+
+
+
+
 

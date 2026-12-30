@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
@@ -132,11 +133,14 @@ export function AdminShell({
             className="inline-flex items-center gap-3"
             aria-label="ISHA REALESTATE home"
           >
-            <span className="font-serif-display text-[2rem] leading-none tracking-[0.04em] text-white">
-              <span className="text-gold">I</span>SHA
-            </span>
-            <span className="h-6 w-px bg-white/20" aria-hidden="true" />
-            <span className="text-[0.58rem] font-semibold uppercase tracking-[0.22em] text-white/65">
+            <Image
+              src="/images/isha-logo.png"
+              alt="ISHA REALESTATE Admin"
+              width={1089}
+              height={1089}
+              className="h-16 w-16 object-contain"
+            />
+            <span className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white/65">
               Admin
             </span>
           </Link>
@@ -153,9 +157,15 @@ export function AdminShell({
       </aside>
 
       <div className="fixed left-0 right-0 top-0 z-40 flex h-16 items-center justify-between border-b border-white/10 bg-navy px-4 text-white lg:hidden">
-        <Link href="/admin/dashboard" className="font-serif-display text-2xl tracking-[0.04em]">
-          <span className="text-gold">I</span>SHA{" "}
-          <span className="ml-1 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-white/65">
+        <Link href="/admin/dashboard" className="inline-flex items-center gap-2" aria-label="ISHA REALESTATE Admin Dashboard">
+          <Image
+            src="/images/isha-logo.png"
+            alt="ISHA REALESTATE"
+            width={1089}
+            height={1089}
+            className="h-11 w-11 object-contain"
+          />
+          <span className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-white/65">
             Admin
           </span>
         </Link>
@@ -205,3 +215,7 @@ export function AdminShell({
     </div>
   );
 }
+
+
+
+

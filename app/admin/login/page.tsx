@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
 
@@ -21,13 +22,14 @@ export default function AdminLoginPage() {
               className="inline-flex items-center gap-2 mb-5"
               aria-label="ISHA REALESTATE home"
             >
-              <span className="font-serif-display text-2xl leading-none tracking-[0.04em] text-white">
-                <span className="text-gold">I</span>SHA
-              </span>
-              <span className="h-5 w-px bg-white/20" aria-hidden="true" />
-              <span className="text-[0.55rem] font-semibold tracking-[0.2em] uppercase text-white/70">
-                Realestate
-              </span>
+              <Image
+                src="/images/isha-logo.png"
+                alt="ISHA REALESTATE"
+                width={1089}
+                height={1089}
+                className="h-20 w-20 object-contain"
+                priority
+              />
             </Link>
 
             <p className="eyebrow-gold mb-2 flex items-center justify-center gap-3">
@@ -51,4 +53,7 @@ export default function AdminLoginPage() {
     </main>
   );
 }
+
+
+
 

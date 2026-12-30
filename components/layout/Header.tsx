@@ -4,11 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, User, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BRAND, NAV_LINKS } from "@/lib/constants";
 import { DEFAULT_WHATSAPP_HREF } from "@/lib/whatsapp";
-import { getSafeBrowserClient } from "@/lib/supabase/client";
+
 import { cn } from "@/lib/utils";
 
 interface HeaderProps {
@@ -24,7 +24,7 @@ export function Header({
 }: HeaderProps = {}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -49,26 +49,7 @@ export function Header({
     };
   }, [open]);
 
-  useEffect(() => {
-    const supabase = getSafeBrowserClient();
-    if (!supabase) return;
-    let active = true;
-
-    supabase.auth.getUser().then(({ data }) => {
-      if (active) setIsLoggedIn(Boolean(data.user));
-    });
-
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      setIsLoggedIn(Boolean(session?.user));
-    });
-
-    return () => {
-      active = false;
-      sub.subscription.unsubscribe();
-    };
-  }, []);
-
-  const isActive = (href: string) =>
+const isActive = (href: string) =>
     href === "/"
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
@@ -84,18 +65,14 @@ export function Header({
             aria-label="ISHA REALESTATE home"
             onClick={() => setOpen(false)}
           >
-            <span className="font-serif-display text-[2rem] leading-none tracking-[0.04em] text-charcoal">
-              <span className="text-gold-text">I</span>SHA
-            </span>
-            <span className="h-7 w-px bg-line-dark" aria-hidden="true" />
-            <span className="hidden sm:flex flex-col leading-none">
-              <span className="text-[0.62rem] font-semibold tracking-[0.26em] uppercase text-navy">
-                Realestate
-              </span>
-              <span className="mt-1 text-[0.54rem] tracking-[0.18em] uppercase text-muted">
-                Hyderabad
-              </span>
-            </span>
+            <Image
+              src="/images/isha-logo.png"
+              alt="ISHA REALESTATE"
+              width={1089}
+              height={1089}
+              priority
+              className="h-14 w-14 object-contain"
+            />
           </Link>
 
           {/* Desktop navigation */}
@@ -130,33 +107,22 @@ export function Header({
 
           {/* Desktop auth & WhatsApp CTAs */}
           <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
-            {isLoggedIn ? (
-              <Link
-                href="/account"
-                className={cn(
-                  "inline-flex items-center gap-1.5 text-[0.72rem] font-semibold tracking-[0.1em] uppercase transition-colors",
-                  isActive("/account") ? "text-navy" : "text-charcoal/80 hover:text-navy"
-                )}
-              >
-                <User className="w-3.5 h-3.5" aria-hidden="true" />
-                Account
-              </Link>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#C6A15B] text-[#171717] text-[0.7rem] font-semibold tracking-[0.08em] uppercase hover:bg-[#D4B675] transition-colors"
-                >
-                  Login
-                </Link>
-                <Link
-                  href="/register"
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#C6A15B] text-[#171717] text-[0.7rem] font-semibold tracking-[0.08em] uppercase hover:bg-[#D4B675] transition-colors"
-                >
-                  Register
-                </Link>
-              </>
-            )}
+            <>
+                  <Link
+                    href="/login"
+                    onClick={() => setOpen(false)}
+                    className="inline-flex min-h-9 items-center justify-center rounded-md border border-[#C6A15B]/70 bg-white px-3.5 py-2 text-[0.64rem] font-semibold tracking-[0.09em] uppercase text-[#725522] hover:bg-[#FBF7EF] transition-all duration-200"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    href="/register"
+                    onClick={() => setOpen(false)}
+                    className="inline-flex min-h-9 items-center justify-center rounded-md border border-[#C6A15B] bg-[#C6A15B] px-3.5 py-2 text-[0.64rem] font-semibold tracking-[0.09em] uppercase text-[#171717] hover:bg-[#D4B675] hover:border-[#D4B675] transition-all duration-200"
+                  >
+                    Register
+                  </Link>
+                </>
             <a
               href={whatsappHref}
               target="_blank"
@@ -229,33 +195,22 @@ export function Header({
               })}
 
               <div className="mt-5 grid grid-cols-2 gap-3">
-                {isLoggedIn ? (
+                <>
                   <Link
-                    href="/account"
+                    href="/login"
                     onClick={() => setOpen(false)}
-                    className="col-span-2 btn-outline w-full"
+                    className="inline-flex min-h-9 items-center justify-center rounded-md border border-[#C6A15B]/70 bg-white px-3.5 py-2 text-[0.64rem] font-semibold tracking-[0.09em] uppercase text-[#725522] hover:bg-[#FBF7EF] transition-all duration-200"
                   >
-                    <User className="w-4 h-4" aria-hidden="true" />
-                    My Account
+                    Login
                   </Link>
-                ) : (
-                  <>
-                    <Link
-                      href="/login"
-                      onClick={() => setOpen(false)}
-                      className="btn-secondary w-full !px-4"
-                    >
-                      Login
-                    </Link>
-                    <Link
-                      href="/register"
-                      onClick={() => setOpen(false)}
-                      className="btn-secondary w-full !px-4"
-                    >
-                      Register
-                    </Link>
-                  </>
-                )}
+                  <Link
+                    href="/register"
+                    onClick={() => setOpen(false)}
+                    className="inline-flex min-h-9 items-center justify-center rounded-md border border-[#C6A15B] bg-[#C6A15B] px-3.5 py-2 text-[0.64rem] font-semibold tracking-[0.09em] uppercase text-[#171717] hover:bg-[#D4B675] hover:border-[#D4B675] transition-all duration-200"
+                  >
+                    Register
+                  </Link>
+                </>
               </div>
             </nav>
           </motion.div>
@@ -264,6 +219,10 @@ export function Header({
     </header>
   );
 }
+
+
+
+
 
 
 
