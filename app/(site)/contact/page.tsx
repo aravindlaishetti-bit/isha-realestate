@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import type { SVGProps } from "react";
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
@@ -27,6 +27,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { getSiteSettings } from "@/lib/data/settings";
 import { buildWhatsAppLink, DEFAULT_WHATSAPP_MESSAGE } from "@/lib/whatsapp";
+import { BRANCH_ADDRESS, BRANCH_MAPS_URL } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -144,19 +145,29 @@ export default async function ContactPage() {
                     );
                   })}
 
-                  <div className="flex items-start gap-4 p-5 bg-surface border border-line">
-                    <span className="flex items-center justify-center w-11 h-11 border border-line bg-white shrink-0">
-                      <MapPin className="w-4 h-4 text-gold-text" aria-hidden="true" />
+                  <a
+                    href={BRANCH_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View ISHA REALESTATE branch location on Google Maps"
+                    className="group flex items-start gap-4 p-5 bg-navy text-white border border-navy transition-all duration-300 hover:border-gold"
+                  >
+                    <span className="flex items-center justify-center w-11 h-11 border border-gold/40 bg-white/5 shrink-0">
+                      <MapPin className="w-5 h-5 text-gold" aria-hidden="true" />
                     </span>
-                    <span>
-                      <span className="block text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-muted mb-1.5">
-                        Location
+                    <span className="min-w-0">
+                      <span className="block text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-gold mb-2">
+                        Official Branch Office
                       </span>
-                      <span className="block text-[0.98rem] font-medium text-charcoal">
-                        {settings.location}
+                      <span className="block text-[0.92rem] leading-7 font-medium text-white">
+                        {BRANCH_ADDRESS}
+                      </span>
+                      <span className="mt-3 inline-flex items-center gap-2 text-[0.72rem] font-semibold tracking-[0.12em] uppercase text-gold">
+                        Open in Google Maps
+                        <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
                       </span>
                     </span>
-                  </div>
+                  </a>
                 </div>
               </Reveal>
 

@@ -18,6 +18,12 @@ export const BRAND = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://isharealestate.in",
 } as const;
 
+export const BRANCH_ADDRESS =
+  "2-75, Karkapatla Biotech Park, Main Road, Beside Bus Stop, Markook Mandal, Siddipet District, Telangana – 502281, India";
+
+export const BRANCH_MAPS_URL =
+  "https://maps.app.goo.gl/ay55bzYbQ6DbbFWW6";
+
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Buy Land", href: "/buy-land" },
@@ -47,10 +53,10 @@ export const PROPERTY_STATUSES = [
 
 export const BUDGET_OPTIONS = [
   { value: "all", label: "Any Budget", min: null, max: null },
-  { value: "under-20l", label: "Under ₹20 Lakh", min: null, max: 2000000 },
-  { value: "20l-50l", label: "₹20 Lakh – ₹50 Lakh", min: 2000000, max: 5000000 },
-  { value: "50l-1cr", label: "₹50 Lakh – ₹1 Crore", min: 5000000, max: 10000000 },
-  { value: "above-1cr", label: "₹1 Crore & Above", min: 10000000, max: null },
+  { value: "under-20l", label: "Under â‚¹20 Lakh", min: null, max: 2000000 },
+  { value: "20l-50l", label: "â‚¹20 Lakh â€“ â‚¹50 Lakh", min: 2000000, max: 5000000 },
+  { value: "50l-1cr", label: "â‚¹50 Lakh â€“ â‚¹1 Crore", min: 5000000, max: 10000000 },
+  { value: "above-1cr", label: "â‚¹1 Crore & Above", min: 10000000, max: null },
 ] as const;
 
 /** Only services the business actually offers. No credentials or guarantees claimed. */
@@ -99,7 +105,7 @@ export const LOCATION_HIGHLIGHTS = [
       "Enquire about land opportunities and area information across Hyderabad and its developing outskirts.",
     image: "/images/hyderabad-open-plots.jpg",
     imageAlt:
-      "Aerial view of rural farmlands and a roadway on the outskirts of Hyderabad — illustrative regional landscape",
+      "Aerial view of rural farmlands and a roadway on the outskirts of Hyderabad â€” illustrative regional landscape",
   },
   {
     name: "Telangana Regions",
@@ -107,7 +113,7 @@ export const LOCATION_HIGHLIGHTS = [
       "Open land and agricultural surroundings across Telangana. Contact us for area-specific details and availability enquiries.",
     image: "/images/telangana-green-fields.jpg",
     imageAlt:
-      "Green fields and hills near Suryapet, Telangana — illustrative regional landscape",
+      "Green fields and hills near Suryapet, Telangana â€” illustrative regional landscape",
   },
   {
     name: "Warangal & Surroundings",
@@ -115,11 +121,11 @@ export const LOCATION_HIGHLIGHTS = [
       "Assistance with property enquiries in Warangal and nearby regions of Telangana.",
     image: "/images/warangal-surroundings.jpg",
     imageAlt:
-      "Historic stone gateways amidst greenery in Warangal, Telangana — illustrative regional surroundings",
+      "Historic stone gateways amidst greenery in Warangal, Telangana â€” illustrative regional surroundings",
   },
 ] as const;
 
-/** General informational categories only — never a claim about a specific property. */
+/** General informational categories only â€” never a claim about a specific property. */
 export const TITLE_DOCUMENT_TOPICS = [
   {
     title: "Title & Sale Deed Records",

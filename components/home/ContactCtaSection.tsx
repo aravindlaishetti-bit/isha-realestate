@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
-import { BRAND } from "@/lib/constants";
+import { ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
+import { BRAND, BRANCH_ADDRESS, BRANCH_MAPS_URL } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
@@ -53,6 +53,22 @@ export function ContactCtaSection() {
             >
               <Mail className="w-4 h-4 text-gold" aria-hidden="true" />
               {BRAND.email}
+            </a>
+            <a
+              href={BRANCH_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-start gap-2 hover:text-gold transition-colors max-w-xl"
+              aria-label="View ISHA REALESTATE branch office on Google Maps"
+            >
+              <MapPin className="w-4 h-4 mt-1 text-gold shrink-0" aria-hidden="true" />
+              <span>
+                <span className="block text-gold text-[0.65rem] uppercase tracking-widest mb-1">
+                  Visit Our Branch
+                </span>
+                <span className="leading-6">{BRANCH_ADDRESS}</span>
+              </span>
+              <ArrowUpRight className="w-4 h-4 mt-1 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </Reveal>

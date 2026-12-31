@@ -1,6 +1,6 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { BRAND, SERVICES } from "@/lib/constants";
+import { BRAND, SERVICES, BRANCH_ADDRESS, BRANCH_MAPS_URL } from "@/lib/constants";
 import { DEFAULT_WHATSAPP_HREF } from "@/lib/whatsapp";
 
 const EXPLORE_LINKS = [
@@ -129,15 +129,24 @@ export function Footer({
                   {whatsappDisplay}
                 </span>
               </a>
-              <div className="flex items-start gap-3 text-[0.88rem] text-white/80">
+              <a
+                href={BRANCH_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 text-[0.88rem] text-white/80 hover:text-gold transition-colors"
+                aria-label="View ISHA REALESTATE branch office on Google Maps"
+              >
                 <MapPin className="w-4 h-4 mt-0.5 text-gold shrink-0" aria-hidden="true" />
                 <span>
-                  <span className="block text-[0.62rem] tracking-[0.16em] uppercase text-white/45 mb-0.5">
-                    Location
+                  <span className="block text-[0.62rem] tracking-[0.16em] uppercase text-white/45 mb-1">
+                    Official Branch Office
                   </span>
-                  {location}
+                  <span className="leading-7">{BRANCH_ADDRESS}</span>
+                  <span className="flex items-center gap-1.5 mt-2 text-gold text-[0.7rem] uppercase tracking-wider font-semibold">
+                    Open Google Maps <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                  </span>
                 </span>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -240,10 +249,3 @@ export function Footer({
     </footer>
   );
 }
-
-
-
-
-
-
-
