@@ -25,7 +25,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
         : "bg-navy text-white";
 
   return (
-    <article className="group flex flex-col h-full bg-white border border-line transition-all duration-300 hover:border-gold hover:shadow-[0_16px_44px_rgba(23,59,99,0.08)]">
+    <article className="group flex flex-col h-full bg-white border border-line transition-all duration-300 hover:border-gold hover:shadow-[0_16px_44px_rgba(9,43,34,0.08)]">
       <Link
         href={detailHref}
         className="relative block aspect-[4/3] overflow-hidden bg-surface"

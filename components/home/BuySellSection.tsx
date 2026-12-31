@@ -54,7 +54,7 @@ export function BuySellSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-9">
           {PANELS.map((panel, i) => (
             <Reveal key={panel.href} delay={i * 0.08}>
-              <article className="group h-full flex flex-col bg-white border border-line overflow-hidden transition-all duration-300 hover:border-gold hover:shadow-[0_16px_44px_rgba(23,59,99,0.08)]">
+              <article className="group h-full flex flex-col bg-white border border-line overflow-hidden transition-all duration-300 hover:border-gold hover:shadow-[0_16px_44px_rgba(9,43,34,0.08)]">
                 <div className="relative aspect-[16/9] overflow-hidden bg-navy">
                   <SafeImage
                     src={panel.image}

@@ -85,9 +85,9 @@ export default function RegisterPrompt() {
         aria-modal="true"
         aria-labelledby="isha-register-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[390px] animate-in zoom-in-95 fade-in duration-300 overflow-hidden rounded-2xl border border-[#d8c49a] bg-white shadow-2xl"
+        className="relative w-full max-w-[390px] animate-in zoom-in-95 fade-in duration-300 overflow-hidden rounded-2xl border border-[#E8D8AA] bg-white shadow-2xl"
       >
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#173B63] via-[#d6b56d] to-[#173B63]" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#092B22] via-[#C5A45B] to-[#092B22]" />
 
         <button
           type="button"
@@ -99,7 +99,7 @@ export default function RegisterPrompt() {
         </button>
 
         <div className="px-6 pb-6 pt-7 sm:px-7">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-[#d8c49a] bg-[#173B63] shadow-md">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-[#E8D8AA] bg-[#092B22] shadow-md">
             <img
               src="/images/isha-logo.png"
               alt="ISHA REALESTATE"
@@ -107,14 +107,14 @@ export default function RegisterPrompt() {
             />
           </div>
 
-          <p className="mt-3 text-center text-[10px] font-bold tracking-[3px] text-[#a17b35]">
+          <p className="mt-3 text-center text-[10px] font-bold tracking-[3px] text-[#8A6A30]">
             ISHA REALESTATE
           </p>
 
           {success ? (
             <div className="pt-4 text-center">
               <CheckCircle2 className="mx-auto text-green-600" size={42} />
-              <h2 className="mt-3 text-xl font-bold text-[#173B63]">
+              <h2 className="mt-3 text-xl font-bold text-[#092B22]">
                 Registration successful!
               </h2>
               <p className="mt-2 text-sm text-gray-600">
@@ -122,7 +122,7 @@ export default function RegisterPrompt() {
               </p>
               <a
                 href="/login"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#173B63] px-5 py-3 text-sm font-semibold text-white hover:bg-[#244e7b]"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#092B22] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0D382B]"
               >
                 Login Now <ArrowRight size={16} />
               </a>
@@ -131,7 +131,7 @@ export default function RegisterPrompt() {
             <>
               <h2
                 id="isha-register-title"
-                className="mt-3 text-center text-xl font-bold text-[#173B63]"
+                className="mt-3 text-center text-xl font-bold text-[#092B22]"
               >
                 Join ISHA REALESTATE
               </h2>
@@ -152,7 +152,7 @@ export default function RegisterPrompt() {
                     autoComplete="name"
                     maxLength={80}
                     required
-                    className="h-11 w-full rounded-lg border border-gray-200 px-3 text-sm text-gray-800 outline-none transition focus:border-[#b89552] focus:ring-2 focus:ring-[#d8c49a]/30"
+                    className="h-11 w-full rounded-lg border border-gray-200 px-3 text-sm text-gray-800 outline-none transition focus:border-[#C5A45B] focus:ring-2 focus:ring-[#E8D8AA]/30"
                   />
                 </div>
 
@@ -169,7 +169,7 @@ export default function RegisterPrompt() {
                     autoComplete="tel-national"
                     maxLength={10}
                     required
-                    className="h-11 w-full rounded-lg border border-gray-200 px-3 text-sm text-gray-800 outline-none transition focus:border-[#b89552] focus:ring-2 focus:ring-[#d8c49a]/30"
+                    className="h-11 w-full rounded-lg border border-gray-200 px-3 text-sm text-gray-800 outline-none transition focus:border-[#C5A45B] focus:ring-2 focus:ring-[#E8D8AA]/30"
                   />
                 </div>
 
@@ -182,7 +182,7 @@ export default function RegisterPrompt() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#173B63] px-4 text-sm font-semibold text-white transition hover:bg-[#244e7b] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#092B22] px-4 text-sm font-semibold text-white transition hover:bg-[#0D382B] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? (
                     <>

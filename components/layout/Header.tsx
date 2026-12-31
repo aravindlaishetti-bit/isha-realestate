@@ -49,19 +49,19 @@ export function Header({
     };
   }, [open]);
 
-const isActive = (href: string) =>
+  const isActive = (href: string) =>
     href === "/"
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-line shadow-[0_1px_12px_rgba(23,59,99,0.04)]">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-8 xl:px-12">
-        <div className="flex h-[72px] lg:h-[84px] items-center justify-between gap-3">
-          {/* Brand */}
+    <header className="sticky top-0 z-50 bg-white border-b border-line shadow-[0_1px_14px_rgba(9,43,34,0.05)]">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-8 xl:px-12">
+        <div className="flex h-[72px] lg:h-[78px] items-center justify-between gap-3">
+          {/* Brand: proportional logo + two-line wordmark */}
           <Link
             href="/"
-            className="flex items-center gap-3 shrink-0"
+            className="flex items-center gap-2.5 sm:gap-3 shrink-0"
             aria-label="ISHA REALESTATE home"
             onClick={() => setOpen(false)}
           >
@@ -71,13 +71,21 @@ const isActive = (href: string) =>
               width={1089}
               height={1089}
               priority
-              className="h-14 w-14 object-contain"
+              className="h-11 w-11 sm:h-13 sm:w-13 lg:h-14 lg:w-14 object-contain shrink-0"
             />
+            <span className="flex flex-col leading-none min-w-0">
+              <span className="text-[0.82rem] sm:text-[1.02rem] lg:text-[1.12rem] font-bold tracking-[0.06em] text-forest uppercase whitespace-nowrap">
+                ISHA REALESTATE
+              </span>
+              <span className="mt-1.5 text-[0.46rem] sm:text-[0.56rem] lg:text-[0.6rem] font-semibold tracking-[0.13em] sm:tracking-[0.18em] text-gold-text uppercase whitespace-nowrap">
+                Premium Land &amp; Property Services
+              </span>
+            </span>
           </Link>
 
-          {/* Desktop navigation */}
+          {/* Desktop navigation — evenly spaced horizontal links */}
           <nav
-            className="hidden lg:flex items-center gap-4 xl:gap-6"
+            className="hidden lg:flex lg:flex-1 items-center justify-evenly px-4 xl:px-6"
             aria-label="Primary navigation"
           >
             {NAV_LINKS.map((link) => {
@@ -88,15 +96,15 @@ const isActive = (href: string) =>
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative py-2 text-[0.68rem] xl:text-[0.72rem] font-semibold tracking-[0.1em] xl:tracking-[0.12em] uppercase transition-colors duration-200 whitespace-nowrap",
-                    active ? "text-navy" : "text-charcoal/75 hover:text-navy"
+                    "group relative py-2 text-[0.65rem] xl:text-[0.72rem] font-semibold tracking-[0.09em] xl:tracking-[0.12em] uppercase transition-colors duration-200 whitespace-nowrap",
+                    active ? "text-forest" : "text-charcoal/80 hover:text-forest"
                   )}
                 >
                   {link.label}
                   <span
                     className={cn(
                       "absolute left-0 -bottom-0.5 h-[2px] bg-gold transition-all duration-300",
-                      active ? "w-full" : "w-0"
+                      active ? "w-full" : "w-0 group-hover:w-full"
                     )}
                     aria-hidden="true"
                   />
@@ -106,50 +114,56 @@ const isActive = (href: string) =>
           </nav>
 
           {/* Desktop auth & WhatsApp CTAs */}
-          <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
-            <>
-                  <Link
-                    href="/login"
-                    onClick={() => setOpen(false)}
-                    className="inline-flex min-h-9 items-center justify-center rounded-md border border-[#C6A15B]/70 bg-white px-3.5 py-2 text-[0.64rem] font-semibold tracking-[0.09em] uppercase text-[#725522] hover:bg-[#FBF7EF] transition-all duration-200"
-                  >
-                    Login
-                  </Link>
-                  <Link
-                    href="/register"
-                    onClick={() => setOpen(false)}
-                    className="inline-flex min-h-9 items-center justify-center rounded-md border border-[#C6A15B] bg-[#C6A15B] px-3.5 py-2 text-[0.64rem] font-semibold tracking-[0.09em] uppercase text-[#171717] hover:bg-[#D4B675] hover:border-[#D4B675] transition-all duration-200"
-                  >
-                    Register
-                  </Link>
-                </>
+          <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
+            <Link
+              href="/login"
+              className="inline-flex min-h-9 items-center justify-center rounded-[2px] bg-forest border border-forest px-3.5 py-2 text-[0.64rem] font-semibold tracking-[0.1em] uppercase text-white hover:bg-forest-dark hover:border-forest-dark transition-colors duration-200"
+            >
+              Login
+            </Link>
+            <Link
+              href="/register"
+              className="inline-flex min-h-9 items-center justify-center rounded-[2px] border border-gold bg-gold px-3.5 py-2 text-[0.64rem] font-semibold tracking-[0.1em] uppercase text-charcoal hover:bg-gold-dark hover:border-gold-dark transition-colors duration-200"
+            >
+              Register
+            </Link>
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with ISHA REALESTATE on WhatsApp (opens in a new tab)"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-xl overflow-hidden hover:opacity-90 transition-opacity"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-[8px] hover:opacity-90 transition-all"
             >
-              <Image src="/images/whatsapp-icon.webp" alt="WhatsApp" width={44} height={44} className="w-full h-full object-contain" />
-
+              <Image
+                src="/images/whatsapp-icon.webp"
+                alt="WhatsApp"
+                width={44}
+                height={44}
+                className="w-full h-full object-contain shrink-0"
+              />
             </a>
           </div>
 
           {/* Mobile actions */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with ISHA REALESTATE on WhatsApp (opens in a new tab)"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-xl overflow-hidden hover:opacity-90 transition-opacity"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-[8px] hover:opacity-90 transition-opacity"
             >
-              <Image src="/images/whatsapp-icon.webp" alt="WhatsApp" width={44} height={44} className="w-full h-full object-contain" />
-              
+              <Image
+                src="/images/whatsapp-icon.webp"
+                alt="WhatsApp"
+                width={44}
+                height={44}
+                className="w-full h-full object-contain shrink-0"
+              />
             </a>
             <button
               type="button"
-              className="inline-flex items-center justify-center w-11 h-11 text-charcoal"
+              className="inline-flex items-center justify-center w-10 h-10 text-forest"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-nav"
@@ -172,7 +186,10 @@ const isActive = (href: string) =>
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 z-50 overflow-y-auto overscroll-contain bg-white border-t border-line"
           >
-            <nav className="px-5 sm:px-8 py-5 pb-10 min-h-full" aria-label="Mobile navigation">
+            <nav
+              className="px-5 sm:px-8 py-4 pb-6 flex flex-col h-full"
+              aria-label="Mobile navigation"
+            >
               {NAV_LINKS.map((link) => {
                 const active = isActive(link.href);
                 return (
@@ -182,35 +199,36 @@ const isActive = (href: string) =>
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex items-center justify-between py-3.5 text-[0.76rem] font-semibold tracking-[0.12em] uppercase border-b border-line transition-colors",
-                      active ? "text-navy" : "text-charcoal/75"
+                      "flex flex-1 items-center justify-between py-3.5 text-[0.76rem] font-semibold tracking-[0.12em] uppercase border-b border-line transition-colors",
+                      active ? "text-forest" : "text-charcoal/80"
                     )}
                   >
                     <span>{link.label}</span>
                     {active && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-gold"
+                        aria-hidden="true"
+                      />
                     )}
                   </Link>
                 );
               })}
 
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                <>
-                  <Link
-                    href="/login"
-                    onClick={() => setOpen(false)}
-                    className="inline-flex min-h-9 items-center justify-center rounded-md border border-[#C6A15B]/70 bg-white px-3.5 py-2 text-[0.64rem] font-semibold tracking-[0.09em] uppercase text-[#725522] hover:bg-[#FBF7EF] transition-all duration-200"
-                  >
-                    Login
-                  </Link>
-                  <Link
-                    href="/register"
-                    onClick={() => setOpen(false)}
-                    className="inline-flex min-h-9 items-center justify-center rounded-md border border-[#C6A15B] bg-[#C6A15B] px-3.5 py-2 text-[0.64rem] font-semibold tracking-[0.09em] uppercase text-[#171717] hover:bg-[#D4B675] hover:border-[#D4B675] transition-all duration-200"
-                  >
-                    Register
-                  </Link>
-                </>
+              <div className="mt-5 grid grid-cols-2 gap-3 shrink-0">
+                <Link
+                  href="/login"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex min-h-10 items-center justify-center rounded-[2px] bg-forest border border-forest px-4 py-2 text-[0.68rem] font-semibold tracking-[0.1em] uppercase text-white hover:bg-forest-dark transition-colors"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex min-h-10 items-center justify-center rounded-[2px] border border-gold bg-gold px-4 py-2 text-[0.68rem] font-semibold tracking-[0.1em] uppercase text-charcoal hover:bg-gold-dark transition-colors"
+                >
+                  Register
+                </Link>
               </div>
             </nav>
           </motion.div>
@@ -219,13 +237,6 @@ const isActive = (href: string) =>
     </header>
   );
 }
-
-
-
-
-
-
-
 
 
 

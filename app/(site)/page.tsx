@@ -1,4 +1,4 @@
-import { HeroSection } from "@/components/home/HeroSection";
+﻿import { HeroSection } from "@/components/home/HeroSection";
 import { FeaturedPropertiesSection } from "@/components/home/FeaturedPropertiesSection";
 import { BuySellSection } from "@/components/home/BuySellSection";
 import { ClearTitleIntroSection } from "@/components/home/ClearTitleIntroSection";
@@ -32,3 +32,5 @@ export default function HomePage() {
     </main>
   );
 }
+
+

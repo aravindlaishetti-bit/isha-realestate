@@ -727,7 +727,7 @@ export function PropertyForm({
                   type="checkbox"
                   checked={form.featured}
                   onChange={(e) => setField("featured", e.target.checked)}
-                  className="mt-1 w-4 h-4 accent-[#173B63]"
+                  className="mt-1 w-4 h-4 accent-[#092B22]"
                 />
                 <span>
                   <span className="block text-[0.88rem] font-medium text-charcoal">

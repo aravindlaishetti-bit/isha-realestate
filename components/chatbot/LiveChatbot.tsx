@@ -1,9 +1,9 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   MessageCircle,
-  Headset,
   Phone,
   Send,
   X,
@@ -47,7 +47,7 @@ function ActionLinks({ actions }: { actions?: ChatAction[] }) {
               ? "Chat with ISHA REALESTATE on WhatsApp (opens in a new tab)"
               : `Call ISHA REALESTATE at ${BRAND.phoneDisplay}`
           }
-          className="inline-flex items-center gap-1.5 text-[0.72rem] font-semibold px-3 py-1.5 border border-gold bg-gold-soft text-navy hover:bg-gold transition-colors"
+          className="inline-flex items-center gap-1.5 text-[0.72rem] font-semibold px-3 py-1.5 border border-gold bg-gold-soft text-forest hover:bg-gold hover:text-charcoal transition-colors"
         >
           {action.kind === "call" ? (
             <Phone className="w-3 h-3" aria-hidden="true" />
@@ -187,19 +187,25 @@ export function LiveChatbot() {
           id="isha-live-chat"
           role="dialog"
           aria-label="ISHA REALESTATE live assistant"
-          className="fixed z-50 right-4 sm:right-6 bottom-[max(4.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] w-[calc(100vw-1.5rem)] max-w-[330px] max-h-[min(60vh,420px)] h-[min(60vh,420px)] flex flex-col bg-white border border-line shadow-[0_20px_60px_rgba(23,59,99,0.22)] overflow-hidden transition-opacity duration-200 motion-reduce:transition-none"
+          className="fixed z-50 right-2 sm:right-6 bottom-[max(4rem,calc(env(safe-area-inset-bottom)+4rem))] w-[calc(100vw-1rem)] max-w-[340px] max-h-[min(62vh,430px)] h-[min(62vh,430px)] flex flex-col bg-white border border-line shadow-[0_20px_60px_rgba(9,43,34,0.22)] overflow-hidden transition-opacity duration-200 motion-reduce:transition-none"
         >
           {/* Header */}
-          <div className="bg-navy text-white px-3 py-2.5 flex items-center justify-between gap-3 shrink-0 on-dark">
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="flex items-center justify-center w-8 h-8 rounded-full bg-gold text-navy font-serif-display text-lg font-semibold shrink-0">
-                IR
+          <div className="bg-forest text-white px-3 py-2.5 flex items-center justify-between gap-2.5 shrink-0 on-dark">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="flex items-center justify-center w-9 h-9 rounded-full bg-white border border-gold/70 overflow-hidden shrink-0">
+                <Image
+                  src="/images/isha-logo.png"
+                  alt="ISHA REALESTATE"
+                  width={36}
+                  height={36}
+                  className="w-full h-full object-contain"
+                />
               </span>
               <div className="min-w-0">
-                <p className="text-[0.86rem] font-semibold tracking-[0.04em] truncate">
+                <p className="text-[0.84rem] font-bold tracking-[0.06em] truncate">
                   {BRAND.name}
                 </p>
-                <p className="mt-0.5 flex items-center gap-1.5 text-[0.7rem] text-white/75">
+                <p className="mt-0.5 flex items-center gap-1.5 text-[0.69rem] text-champagne/85">
                   <span
                     className="inline-block w-2 h-2 rounded-full bg-emerald-400"
                     aria-hidden="true"
@@ -212,7 +218,7 @@ export function LiveChatbot() {
               type="button"
               onClick={close}
               aria-label="Close chat"
-              className="inline-flex items-center justify-center w-9 h-9 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+              className="inline-flex items-center justify-center w-8 h-8 text-white/80 hover:text-white hover:bg-white/10 transition-colors shrink-0"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -238,8 +244,8 @@ export function LiveChatbot() {
                   className={cn(
                     "max-w-[88%] px-3 py-2 text-[0.78rem] leading-[1.6]",
                     message.sender === "user"
-                      ? "bg-navy text-white"
-                      : "bg-white text-charcoal border border-line shadow-[0_2px_8px_rgba(23,59,99,0.04)]"
+                      ? "bg-forest text-white"
+                      : "bg-white text-charcoal border border-line shadow-[0_2px_8px_rgba(9,43,34,0.05)]"
                   )}
                 >
                   <p className="whitespace-pre-wrap">{message.text}</p>
@@ -259,7 +265,7 @@ export function LiveChatbot() {
                   key={suggestion}
                   type="button"
                   onClick={() => void send(suggestion)}
-                  className="shrink-0 px-3 py-1.5 text-[0.72rem] font-medium text-navy bg-gold-soft border border-gold/50 hover:bg-gold transition-colors"
+                  className="shrink-0 px-3 py-1.5 text-[0.72rem] font-semibold capitalize text-forest bg-gold-soft border border-gold/50 hover:bg-gold hover:text-charcoal transition-colors"
                 >
                   {suggestion}
                 </button>
@@ -281,9 +287,9 @@ export function LiveChatbot() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about land, sites, documents..."
+              placeholder="Type your message to ISHA REALESTATE assistant"
               autoComplete="off"
-              className="flex-1 min-w-0 px-3 py-2.5 text-[0.85rem] text-charcoal bg-surface border border-line focus:border-gold outline-none"
+              className="flex-1 min-w-0 px-3 py-2.5 text-[0.78rem] text-charcoal bg-surface border border-line focus:border-gold outline-none"
             />
             <button
               type="submit"
@@ -301,11 +307,11 @@ export function LiveChatbot() {
       )}
 
       {/* Premium compact chatbot launcher */}
-      <div className="fixed z-40 right-5 bottom-[max(2rem,calc(env(safe-area-inset-bottom)+1.5rem))] flex flex-col items-end gap-2">
+      <div className="fixed z-40 right-4 sm:right-5 bottom-[max(1.5rem,calc(env(safe-area-inset-bottom)+1.25rem))] flex flex-col items-end gap-2">
         {!open && (
-          <div className="bg-white text-[#173B63] border border-[#C6A15B]/40 rounded-lg px-2.5 py-2 shadow-[0_3px_12px_rgba(23,59,99,0.12)] max-w-[165px]" style={{ animation: "ishaTooltipCycle 10s ease-in-out infinite" }}>
+          <div className="hidden sm:block bg-white text-forest border border-gold/50 rounded-[2px] px-2.5 py-2 shadow-[0_3px_12px_rgba(9,43,34,0.12)] max-w-[165px]" style={{ animation: "ishaTooltipCycle 10s ease-in-out infinite" }}>
             <p className="text-[0.62rem] font-semibold">Need help finding a property?</p>
-            <p className="text-[0.56rem] text-gray-500 mt-0.5">Tap to chat with our team.</p>
+            <p className="text-[0.56rem] text-muted mt-0.5">Tap to chat with our team.</p>
           </div>
         )}
         <button
@@ -315,16 +321,18 @@ export function LiveChatbot() {
           aria-label={open ? "Close ISHA REALESTATE chat" : "Open ISHA REALESTATE live chat"}
           aria-expanded={open}
           aria-controls="isha-live-chat"
-          className="relative w-12 h-12 rounded-full overflow-hidden bg-white border border-[#C6A15B] shadow-[0_4px_16px_rgba(23,59,99,0.22)] hover:scale-105 transition-transform duration-200"
+          className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-white border border-gold shadow-[0_4px_16px_rgba(9,43,34,0.22)] hover:scale-105 transition-transform duration-200"
         >
           {open ? (
-            <span className="flex items-center justify-center w-full h-full rounded-full bg-[#173B63]">
+            <span className="flex items-center justify-center w-full h-full rounded-full bg-forest">
               <X className="w-5 h-5 text-white" aria-hidden="true" />
             </span>
           ) : (
-            <img
+            <Image
               src="/images/chatbot.png"
               alt=""
+              width={48}
+              height={48}
               className="w-full h-full rounded-full object-cover"
             />
           )}

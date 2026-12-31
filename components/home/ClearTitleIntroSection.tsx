@@ -94,14 +94,14 @@ export function ClearTitleIntroSection() {
           </div>
 
           <Reveal className="lg:col-span-6" delay={0.1}>
-            <div className="relative aspect-[4/5] lg:aspect-[5/6] overflow-hidden bg-surface">
+            <div className="relative aspect-[4/5] lg:aspect-[5/6] overflow-hidden bg-surface border border-line">
               <SafeImage
-                src="/images/indian-document-consultation.jpg"
-                alt="A person reviewing property documents at an office desk — illustrative document consultation scene"
+                src="/images/indian-consultant-explanation.jpg"
+                alt="Two South Asian professionals collaborating at an office desk — illustrative consultant and client discussion"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                fallbackClassName="bg-navy"
+                fallbackClassName="bg-forest"
               />
             </div>
           </Reveal>

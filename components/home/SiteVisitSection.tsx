@@ -1,6 +1,5 @@
-import { Container } from "@/components/ui/Container";
+﻿import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { SafeImage } from "@/components/ui/SafeImage";
 import { SiteVisitForm } from "@/components/ui/SiteVisitForm";
 import { BRAND } from "@/lib/constants";
 
@@ -13,36 +12,7 @@ export function SiteVisitSection() {
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          <Reveal className="lg:col-span-5">
-            <div className="relative">
-              <div className="relative aspect-[4/5] overflow-hidden bg-navy">
-                <SafeImage
-                  src="/images/indian-family-site-visit.jpg"
-                  alt="An Indian woman and children in an open green field — illustrative family site-visit scene"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  fallbackClassName="bg-navy"
-                />
-              </div>
-              <div className="mt-5 p-6 bg-white border border-line">
-                <p className="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-gold-text mb-2">
-                  Prefer to speak directly?
-                </p>
-                <p className="text-[0.88rem] leading-[1.8] text-muted mb-3">
-                  Call or WhatsApp ISHA REALESTATE to discuss a site visit.
-                </p>
-                <a
-                  href={BRAND.phoneHref}
-                  className="text-[0.95rem] font-semibold text-navy hover:text-gold-text transition-colors"
-                >
-                  {BRAND.phoneDisplay}
-                </a>
-              </div>
-            </div>
-          </Reveal>
-
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-12">
             <Reveal>
               <p className="eyebrow mb-5 flex items-center gap-3">
                 <span className="inline-block h-px w-8 bg-gold-text" aria-hidden="true" />
@@ -75,3 +45,5 @@ export function SiteVisitSection() {
     </section>
   );
 }
+
+

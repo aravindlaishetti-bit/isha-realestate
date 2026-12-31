@@ -31,7 +31,7 @@ export function LocationHighlightsSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
           {LOCATION_HIGHLIGHTS.map((item, i) => (
             <Reveal key={item.name} delay={i * 0.06}>
-              <article className="group h-full flex flex-col bg-white border border-line overflow-hidden transition-all duration-300 hover:border-gold hover:shadow-[0_14px_40px_rgba(23,59,99,0.07)]">
+              <article className="group h-full flex flex-col bg-white border border-line overflow-hidden transition-all duration-300 hover:border-gold hover:shadow-[0_14px_40px_rgba(9,43,34,0.07)]">
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface">
                   <SafeImage
                     src={item.image}

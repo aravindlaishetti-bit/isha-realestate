@@ -34,7 +34,7 @@ export default function RegisterPage() {
             </p>
           </div>
 
-          <div className="w-full bg-white border border-line rounded-xl p-5 sm:p-7 md:p-8 shadow-[0_8px_30px_rgba(23,59,99,0.06)]">
+          <div className="w-full bg-white border border-line rounded-xl p-5 sm:p-7 md:p-8 shadow-[0_8px_30px_rgba(9,43,34,0.06)]">
             <RegisterForm />
           </div>
         </div>

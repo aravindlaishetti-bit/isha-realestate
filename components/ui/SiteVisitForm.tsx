@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
@@ -28,10 +28,10 @@ interface SiteVisitFormProps {
 }
 
 const TIME_SLOTS = [
-  "Morning (9 AM – 12 PM)",
-  "Afternoon (12 PM – 4 PM)",
-  "Evening (4 PM – 7 PM)",
-  "Flexible — please call to coordinate",
+  "Morning (9 AM â€“ 12 PM)",
+  "Afternoon (12 PM â€“ 4 PM)",
+  "Evening (4 PM â€“ 7 PM)",
+  "Flexible â€” please call to coordinate",
 ];
 
 export function SiteVisitForm({ idPrefix = "sv", defaultProperty = "" }: SiteVisitFormProps) {
@@ -133,7 +133,7 @@ export function SiteVisitForm({ idPrefix = "sv", defaultProperty = "" }: SiteVis
     } catch {
       setStatus("wa-only");
       setStatusMessage(
-        "Network issue while saving — your site visit request is ready in WhatsApp. Please press Send there."
+        "Network issue while saving â€” your site visit request is ready in WhatsApp. Please press Send there."
       );
     } finally {
       setSubmitting(false);
@@ -143,7 +143,7 @@ export function SiteVisitForm({ idPrefix = "sv", defaultProperty = "" }: SiteVis
   const today = new Date().toISOString().split("T")[0];
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-6">
+    <form onSubmit={onSubmit} noValidate className="space-y-4">
       <div className="hidden" aria-hidden="true">
         <label htmlFor={`${idPrefix}-website`}>Website</label>
         <input
@@ -157,7 +157,7 @@ export function SiteVisitForm({ idPrefix = "sv", defaultProperty = "" }: SiteVis
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor={`${idPrefix}-name`} className="field-label">
             Name <span className="text-gold-text" aria-hidden="true">*</span>
@@ -202,7 +202,7 @@ export function SiteVisitForm({ idPrefix = "sv", defaultProperty = "" }: SiteVis
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor={`${idPrefix}-email`} className="field-label">
             Email <span className="text-muted normal-case tracking-normal">(optional)</span>
@@ -239,7 +239,7 @@ export function SiteVisitForm({ idPrefix = "sv", defaultProperty = "" }: SiteVis
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor={`${idPrefix}-date`} className="field-label">
             Preferred Visit Date
@@ -285,18 +285,18 @@ export function SiteVisitForm({ idPrefix = "sv", defaultProperty = "" }: SiteVis
         <textarea
           id={`${idPrefix}-message`}
           name="message"
-          rows={3}
+          rows={2}
           maxLength={4000}
           value={data.message}
           onChange={onChange}
-          className="field-input resize-none min-h-[96px]"
+          className="field-input resize-none min-h-[72px]"
           placeholder="Any specific questions or preferences"
         />
       </div>
 
       {status !== "idle" && (
         <div
-          className={`flex items-start gap-2.5 p-4 text-[0.85rem] leading-[1.7] border ${
+          className={`flex items-start gap-2.5 p-3 text-[0.8rem] leading-[1.7] border ${
             status === "saved"
               ? "text-navy bg-gold-soft/60 border-gold/50"
               : status === "error"
@@ -328,8 +328,8 @@ export function SiteVisitForm({ idPrefix = "sv", defaultProperty = "" }: SiteVis
         </div>
       )}
 
-      <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-5">
-        <button type="submit" disabled={submitting} className="btn-secondary disabled:opacity-60 disabled:cursor-not-allowed">
+      <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-4">
+        <button type="submit" disabled={submitting} className="btn-primary px-6 py-3 text-sm disabled:opacity-60 disabled:cursor-not-allowed">
           {submitting ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -349,3 +349,4 @@ export function SiteVisitForm({ idPrefix = "sv", defaultProperty = "" }: SiteVis
     </form>
   );
 }
+

@@ -27,7 +27,7 @@ export default function ForgotPasswordPage() {
               Enter your account email and we&apos;ll send a secure password reset link.
             </p>
           </div>
-          <div className="bg-white border border-line p-6 sm:p-9 shadow-[0_8px_30px_rgba(23,59,99,0.04)]">
+          <div className="bg-white border border-line p-6 sm:p-9 shadow-[0_8px_30px_rgba(9,43,34,0.04)]">
             <ForgotPasswordForm />
           </div>
         </div>

@@ -3,18 +3,24 @@
 :root {
   /* ISHA REALESTATE brand palette */
   --color-white: #FFFFFF;
-  --color-gold: #C6A15B;
-  --color-gold-dark: #AF8B46;
+  --color-forest: #092B22;
+  --color-forest-dark: #0D382B;
+  --color-gold: #C5A45B;
+  --color-gold-dark: #B08E48;
   --color-gold-text: #8A6A30;
-  --color-gold-soft: #F7F1E6;
-  --color-navy: #173B63;
-  --color-navy-dark: #102B49;
-  --color-charcoal: #252525;
-  --color-muted: #666666;
-  --color-surface: #F7F7F5;
-  --color-line: #E4E4E0;
-  --color-line-dark: #D1D1CB;
+  --color-gold-soft: #F8F2E3;
+  --color-champagne: #E8D8AA;
+  --color-cream: #F8F7F2;
+  --color-charcoal: #171B18;
+  --color-muted: #5F6A63;
+  --color-surface: #F8F7F2;
+  --color-line: #E4E2D8;
+  --color-line-dark: #D4D1C4;
   --color-error: #A33A3A;
+
+  /* Legacy aliases — shared components use `navy` for the primary brand color */
+  --color-navy: #173B63;
+  --color-navy-dark: #102B48;
 
   --background: var(--color-white);
   --foreground: var(--color-charcoal);
@@ -24,10 +30,14 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-white: #FFFFFF;
+  --color-forest: var(--color-forest);
+  --color-forest-dark: var(--color-forest-dark);
   --color-gold: var(--color-gold);
   --color-gold-dark: var(--color-gold-dark);
   --color-gold-text: var(--color-gold-text);
   --color-gold-soft: var(--color-gold-soft);
+  --color-champagne: var(--color-champagne);
+  --color-cream: var(--color-cream);
   --color-navy: var(--color-navy);
   --color-navy-dark: var(--color-navy-dark);
   --color-charcoal: var(--color-charcoal);
@@ -87,9 +97,11 @@ select:focus-visible {
   outline-color: var(--color-gold);
 }
 
-/* Typography helpers */
+/* Typography helpers — bold modern display face shared across the site */
 .font-serif-display {
-  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .eyebrow {
@@ -189,10 +201,10 @@ select:focus-visible {
   background: var(--color-gold-dark);
   border-color: var(--color-gold-dark);
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(198, 161, 91, 0.24);
+  box-shadow: 0 10px 24px rgba(197, 164, 91, 0.24);
 }
 
-/* Secondary button: Deep Blue */
+/* Secondary button: Deep Forest Green */
 .btn-secondary,
 .btn-whatsapp {
   background: var(--color-navy);
@@ -204,7 +216,7 @@ select:focus-visible {
   background: var(--color-navy-dark);
   border-color: var(--color-navy-dark);
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(23, 59, 99, 0.2);
+  box-shadow: 0 10px 24px rgba(9, 43, 34, 0.22);
 }
 
 .btn-outline {
@@ -257,7 +269,7 @@ select:focus-visible {
 }
 .field-input:focus {
   border-color: var(--color-gold);
-  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.15);
+  box-shadow: 0 0 0 3px rgba(197, 164, 91, 0.15);
   outline: none;
 }
 .field-input[aria-invalid="true"] {
@@ -266,7 +278,7 @@ select:focus-visible {
 
 .field-select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23173B63' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23092B22' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem center;
   padding-right: 2.5rem;
@@ -303,3 +315,4 @@ select:focus-visible {
   80%, 99% { opacity: 1; visibility: visible; }
   100% { opacity: 0; visibility: hidden; }
 }
+

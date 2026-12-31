@@ -27,7 +27,7 @@ export default function ResetPasswordPage() {
               Enter and confirm your new password below.
             </p>
           </div>
-          <div className="bg-white border border-line p-6 sm:p-9 shadow-[0_8px_30px_rgba(23,59,99,0.04)]">
+          <div className="bg-white border border-line p-6 sm:p-9 shadow-[0_8px_30px_rgba(9,43,34,0.04)]">
             <ResetPasswordForm />
           </div>
         </div>
