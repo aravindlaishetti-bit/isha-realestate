@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { checkAdminMembership } from "@/lib/auth/admin";
 import { getClientIp, checkRateLimit } from "@/lib/security/rate-limit";
@@ -36,6 +36,7 @@ export async function POST(request: Request) {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
     if (error || !data.user) {
+      console.error("[ADMIN LOGIN DIAGNOSTIC]", error?.message ?? "No user returned");
       const msg = error?.message ?? "";
       const friendly = /email not confirmed/i.test(msg)
         ? "This email address has not been confirmed yet."
@@ -45,7 +46,7 @@ export async function POST(request: Request) {
 
     const isAdmin = await checkAdminMembership(supabase, data.user.id);
     if (!isAdmin) {
-      // Sign out immediately — non-admin accounts never receive an admin session here.
+      // Sign out immediately â€” non-admin accounts never receive an admin session here.
       await supabase.auth.signOut();
       return NextResponse.json(
         {
@@ -65,3 +66,4 @@ export async function POST(request: Request) {
     );
   }
 }
+
