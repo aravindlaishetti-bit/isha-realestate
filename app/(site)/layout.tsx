@@ -1,3 +1,4 @@
+import RegisterPrompt from "@/components/ui/RegisterPrompt";
 import { Header } from "@/components/layout/Header";
 import { HomeOnlyFooter as Footer } from "@/components/layout/HomeOnlyFooter";
 
@@ -46,7 +47,8 @@ export default async function SiteLayout({
         phoneDisplay={settings.phoneDisplay}
         whatsappHref={whatsappHref}
       />
-      <div className="flex-1 flex flex-col [&>main]:flex-1">{children}</div>
+      <div className="flex-1 flex flex-col [&>main]:flex-1">{children}
+      <RegisterPrompt /></div>
       <Footer
         email={settings.email}
         emailHref={settings.emailHref}
@@ -62,4 +64,3 @@ export default async function SiteLayout({
     </>
   );
 }
-

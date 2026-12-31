@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -47,7 +47,8 @@ export function RegisterForm() {
       }
 
       if (result.success) {
-        setRegistered(true);
+        localStorage.setItem("isha_register_prompt_seen_v1", "true");
+      setRegistered(true);
       } else {
         setError("Unable to create your account. Please try again.");
       }
